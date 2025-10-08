@@ -1,0 +1,13 @@
+class User < ApplicationRecord
+  # Active Storage for avatar
+  has_one_attached :avatar
+
+  # Enum for roles
+  enum role: { admin: 0, client: 1, worker: 2 }
+
+  # Validations
+  validates :first_name, presence: true
+  validates :last_name, presence: true
+  validates :role, presence: true
+  validates :rating, numericality: { greater_than_or_equal_to: 0, less_than_or_equal_to: 10 }, allow_nil: true
+end
