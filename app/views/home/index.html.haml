@@ -1,14 +1,58 @@
-%h1 Welcome to StudyBuddy
+- if user_signed_in?
+  .grid.grid-cols-1.lg:grid-cols-12.gap-6.mt-8
+    / Main content area - 8 columns (will contain student requests in the future)
+    .lg:col-span-8
+      .bg-stone-800.shadow-xl.border.border-stone-700.rounded-lg.p-6
+        %h2.text-xl.font-semibold.text-amber-500.mb-4
+          Student Requests
+        .text-center.py-12.text-stone-400
+          %p No requests at the moment
+          %p.text-sm.mt-2 This section will display student requests
 
-.user-actions
-  - if user_signed_in?
-    %p
-      Signed in as
-      = current_user.email
-      (#{current_user.role.titleize})
-    = link_to "Edit Profile", edit_user_registration_path
-    = button_to "Sign Out", destroy_user_session_path, method: :delete
-  - else
-    %p Please sign in or sign up to continue
-    = link_to "Sign In", new_user_session_path
-    = link_to "Sign Up", new_user_registration_path
+    / Sidebar - 4 columns (user profile + Spotify)
+    .lg:col-span-4.space-y-6
+      / User profile card
+      .bg-stone-800.shadow-xl.border.border-stone-700.rounded-lg.p-6.sticky.top-6
+        .flex.flex-col.items-center.text-center
+          - if current_user.avatar.attached?
+            = image_tag current_user.avatar, class: "h-24 w-24 rounded-full object-cover border-4 border-amber-600 mb-4"
+          - else
+            .h-24.w-24.rounded-full.bg-stone-700.border-4.border-amber-600.mb-4.flex.items-center.justify-center
+              %span.text-3xl.font-bold.text-amber-500
+                = current_user.first_name[0].upcase + current_user.last_name[0].upcase
+
+          %h3.text-lg.font-semibold.text-stone-100.mb-1
+            = "#{current_user.first_name} #{current_user.last_name}"
+
+          %span.inline-flex.rounded-full.px-3.py-1.text-xs.font-semibold.mb-4{class: current_user.admin? ? "bg-purple-900 text-purple-300 border border-purple-700" : (current_user.worker? ? "bg-blue-900 text-blue-300 border border-blue-700" : "bg-emerald-900 text-emerald-300 border border-emerald-700")}
+            = current_user.role.titleize
+
+          / Rating bar
+          .w-full.mb-4.px-2
+            .flex.items-center.justify-between.mb-3
+              %span.text-sm.font-medium.text-stone-400 Rating
+              %span.text-base.font-bold.text-amber-500
+                = current_user.rating ? "#{number_with_precision(current_user.rating, precision: 1)}/10" : "N/A"
+            - rating_percentage = current_user.rating ? (current_user.rating / 10.0 * 100) : 0
+            .relative.w-full.bg-stone-700.rounded-full.h-3.shadow-inner
+              .absolute.top-0.left-0.bg-gradient-to-r.from-amber-600.to-amber-500.h-3.rounded-full.shadow-lg{style: "width: #{rating_percentage}%"}
+
+          .border-t.border-stone-700.pt-4.mt-4.w-full
+            %p.text-xs.text-stone-400.mb-2 Email
+            %p.text-sm.text-stone-200.break-all
+              = current_user.email
+
+      / Spotify embed
+      .bg-stone-800.shadow-xl.border.border-stone-700.rounded-lg.p-4
+        %iframe{src: "https://open.spotify.com/embed/album/46q859znSzYPVwz7OaO7GS?utm_source=generator", width: "100%", height: "352", frameborder: "0", allowfullscreen: "", allow: "autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture", loading: "lazy", class: "rounded-lg"}
+
+- else
+  .text-center.py-12
+    %h1.text-4xl.font-bold.tracking-tight.text-stone-100.sm:text-6xl
+      Welcome to StudyBuddy
+    %p.mt-6.text-lg.leading-8.text-stone-400
+      Your platform for connecting students and tutors
+
+    .mt-10.flex.items-center.justify-center.gap-x-6
+      = link_to "Get Started", new_user_registration_path, class: "rounded-md bg-amber-600 px-3.5 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-amber-500 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-600"
+      = link_to "Sign In", new_user_session_path, class: "text-sm font-semibold leading-6 text-stone-300 hover:text-amber-400 transition-colors"

@@ -1,22 +1,32 @@
-%h2 Log in
+.max-w-md.mx-auto
+  .bg-stone-800.shadow-xl.border.border-stone-700.sm:rounded-lg
+    .px-4.py-5.border-b.border-stone-700.sm:px-6
+      %h2.text-2xl.font-bold.leading-7.text-amber-500.text-center
+        Sign in to your account
 
-= form_for(resource, as: resource_name, url: session_path(resource_name)) do |f|
-  .field
-    = f.label :email
-    %br/
-    = f.email_field :email, autofocus: true, autocomplete: "email"
+    .px-4.py-5.sm:p-6
+      = form_for(resource, as: resource_name, url: session_path(resource_name)) do |f|
+        .space-y-6
+          %div
+            = f.label :email, class: "block text-sm font-medium text-stone-300"
+            .mt-1
+              = f.email_field :email, autofocus: true, autocomplete: "email", required: true, class: "block w-full rounded-md bg-stone-900 border-stone-600 text-stone-100 shadow-sm focus:border-amber-500 focus:ring-amber-500 sm:text-sm px-3 py-2 border"
 
-  .field
-    = f.label :password
-    %br/
-    = f.password_field :password, autocomplete: "current-password"
+          %div
+            .flex.items-center.justify-between
+              = f.label :password, class: "block text-sm font-medium text-stone-300"
+              - if devise_mapping.recoverable?
+                = link_to "Forgot password?", new_password_path(resource_name), class: "text-sm font-medium text-amber-400 hover:text-amber-300 transition-colors"
+            .mt-1
+              = f.password_field :password, autocomplete: "current-password", required: true, class: "block w-full rounded-md bg-stone-900 border-stone-600 text-stone-100 shadow-sm focus:border-amber-500 focus:ring-amber-500 sm:text-sm px-3 py-2 border"
 
-  - if devise_mapping.rememberable?
-    .field
-      = f.check_box :remember_me
-      = f.label :remember_me
+          - if devise_mapping.rememberable?
+            .flex.items-center
+              = f.check_box :remember_me, class: "h-4 w-4 rounded border-stone-600 bg-stone-900 text-amber-600 focus:ring-amber-500"
+              = f.label :remember_me, class: "ml-2 block text-sm text-stone-300"
 
-  .actions
-    = f.submit "Log in"
+          %div
+            = f.submit "Sign in", class: "w-full flex justify-center rounded-md bg-amber-600 px-3 py-2 text-sm font-semibold text-white shadow-sm hover:bg-amber-500 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-600"
 
-= render "devise/shared/links"
+      .mt-6.text-center
+        = render "devise/shared/links"

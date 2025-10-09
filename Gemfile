@@ -41,6 +41,9 @@ gem "devise"
 # Template engine
 gem "haml-rails"
 
+# CSS framework
+gem "tailwindcss-rails"
+
 # Windows does not include zoneinfo files, so bundle the tzinfo-data gem
 gem "tzinfo-data", platforms: %i[ windows jruby ]
 

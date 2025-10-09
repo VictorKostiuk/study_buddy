@@ -1,70 +1,100 @@
-%h2
-  Edit #{resource_name.to_s.humanize}
+.max-w-2xl.mx-auto
+  .bg-stone-800.shadow-xl.border.border-stone-700.sm:rounded-lg
+    .px-4.py-5.border-b.border-stone-700.sm:px-6
+      %h2.text-2xl.font-bold.leading-7.text-amber-500
+        Edit Profile
 
-= form_for(resource, as: resource_name, url: registration_path(resource_name), html: { method: :put }) do |f|
-  = render "devise/shared/error_messages", resource: resource
+    = form_for(resource, as: resource_name, url: registration_path(resource_name), html: { method: :put, class: "px-4 py-5 sm:p-6" }) do |f|
+      = render "devise/shared/error_messages", resource: resource
 
-  .field
-    = f.label :first_name
-    %br/
-    = f.text_field :first_name, autofocus: true
+      .space-y-6
+        .grid.grid-cols-1.gap-6.sm:grid-cols-2
+          .col-span-1
+            = f.label :first_name, class: "block text-sm font-medium text-stone-300"
+            .mt-1
+              = f.text_field :first_name, autofocus: true, class: "block w-full rounded-md bg-stone-900 border-stone-600 text-stone-100 shadow-sm focus:border-amber-500 focus:ring-amber-500 sm:text-sm px-3 py-2 border"
 
-  .field
-    = f.label :last_name
-    %br/
-    = f.text_field :last_name
+          .col-span-1
+            = f.label :last_name, class: "block text-sm font-medium text-stone-300"
+            .mt-1
+              = f.text_field :last_name, class: "block w-full rounded-md bg-stone-900 border-stone-600 text-stone-100 shadow-sm focus:border-amber-500 focus:ring-amber-500 sm:text-sm px-3 py-2 border"
 
-  .field
-    = f.label :email
-    %br/
-    = f.email_field :email, autocomplete: "email"
+        %div
+          = f.label :email, class: "block text-sm font-medium text-stone-300"
+          .mt-1
+            = f.email_field :email, autocomplete: "email", class: "block w-full rounded-md bg-stone-900 border-stone-600 text-stone-100 shadow-sm focus:border-amber-500 focus:ring-amber-500 sm:text-sm px-3 py-2 border"
+          - if devise_mapping.confirmable? && resource.pending_reconfirmation?
+            %p.mt-2.text-sm.text-amber-400
+              Currently waiting confirmation for: #{resource.unconfirmed_email}
 
-  - if devise_mapping.confirmable? && resource.pending_reconfirmation?
-    %div
-      Currently waiting confirmation for: #{resource.unconfirmed_email}
+        %div
+          = f.label :role, class: "block text-sm font-medium text-stone-300"
+          .mt-1
+            = f.select :role, User.roles.keys.map { |role| [role.titleize, role] }, {}, class: "block w-full rounded-md bg-stone-900 border-stone-600 text-stone-100 shadow-sm focus:border-amber-500 focus:ring-amber-500 sm:text-sm px-3 py-2 border"
 
-  .field
-    = f.label :role
-    %br/
-    = f.select :role, User.roles.keys.map { |role| [role.titleize, role] }
+        .grid.grid-cols-1.gap-6.sm:grid-cols-2
+          .col-span-1
+            = f.label :university, class: "block text-sm font-medium text-stone-300"
+            .mt-1
+              = f.text_field :university, class: "block w-full rounded-md bg-stone-900 border-stone-600 text-stone-100 shadow-sm focus:border-amber-500 focus:ring-amber-500 sm:text-sm px-3 py-2 border"
 
-  .field
-    = f.label :password
-    %i (leave blank if you don't want to change it)
-    %br/
-    = f.password_field :password, autocomplete: "new-password"
-    - if @minimum_password_length
-      %br/
-      %em
-        #{@minimum_password_length} characters minimum
+          .col-span-1
+            = f.label :speciality, class: "block text-sm font-medium text-stone-300"
+            .mt-1
+              = f.text_field :speciality, class: "block w-full rounded-md bg-stone-900 border-stone-600 text-stone-100 shadow-sm focus:border-amber-500 focus:ring-amber-500 sm:text-sm px-3 py-2 border"
 
-  .field
-    = f.label :password_confirmation
-    %br/
-    = f.password_field :password_confirmation, autocomplete: "new-password"
+        .grid.grid-cols-1.gap-6.sm:grid-cols-2
+          .col-span-1
+            = f.label :grade, class: "block text-sm font-medium text-stone-300"
+            .mt-1
+              = f.text_field :grade, class: "block w-full rounded-md bg-stone-900 border-stone-600 text-stone-100 shadow-sm focus:border-amber-500 focus:ring-amber-500 sm:text-sm px-3 py-2 border"
 
-  .field
-    = f.label :current_password
-    %i (we need your current password to confirm your changes)
-    %br/
-    = f.password_field :current_password, autocomplete: "current-password"
+          .col-span-1
+            = f.label :telegram, class: "block text-sm font-medium text-stone-300"
+            .mt-1
+              = f.text_field :telegram, placeholder: "@username", class: "block w-full rounded-md bg-stone-900 border-stone-600 text-stone-100 shadow-sm focus:border-amber-500 focus:ring-amber-500 sm:text-sm px-3 py-2 border"
 
-  .field
-    = f.label :avatar
-    %br/
-    = f.file_field :avatar
-    - if resource.avatar.attached?
-      %div
-        Current avatar:
-        = image_tag resource.avatar, style: 'max-width: 200px;'
+        .border-t.border-stone-700.pt-6
+          %h3.text-lg.font-medium.leading-6.text-amber-500 Change Password
+          %p.mt-1.text-sm.text-stone-400 Leave blank if you don't want to change it
 
-  .actions
-    = f.submit "Update"
+        %div
+          = f.label :password, class: "block text-sm font-medium text-stone-300"
+          .mt-1
+            = f.password_field :password, autocomplete: "new-password", class: "block w-full rounded-md bg-stone-900 border-stone-600 text-stone-100 shadow-sm focus:border-amber-500 focus:ring-amber-500 sm:text-sm px-3 py-2 border"
+          - if @minimum_password_length
+            %p.mt-2.text-sm.text-stone-400
+              #{@minimum_password_length} characters minimum
 
-%h3 Cancel my account
+        %div
+          = f.label :password_confirmation, class: "block text-sm font-medium text-stone-300"
+          .mt-1
+            = f.password_field :password_confirmation, autocomplete: "new-password", class: "block w-full rounded-md bg-stone-900 border-stone-600 text-stone-100 shadow-sm focus:border-amber-500 focus:ring-amber-500 sm:text-sm px-3 py-2 border"
 
-%div
-  Unhappy?
-  = button_to "Cancel my account", registration_path(resource_name), data: { confirm: "Are you sure?", turbo_confirm: "Are you sure?" }, method: :delete
+        %div
+          = f.label :current_password, class: "block text-sm font-medium text-stone-300"
+          %p.mt-1.text-sm.text-stone-400 We need your current password to confirm your changes
+          .mt-1
+            = f.password_field :current_password, autocomplete: "current-password", class: "block w-full rounded-md bg-stone-900 border-stone-600 text-stone-100 shadow-sm focus:border-amber-500 focus:ring-amber-500 sm:text-sm px-3 py-2 border"
 
-= link_to "Back", :back
+        .border-t.border-stone-700.pt-6
+          %h3.text-lg.font-medium.leading-6.text-amber-500 Avatar
+
+        %div
+          = f.label :avatar, class: "block text-sm font-medium text-stone-300"
+          .mt-1.flex.items-center.gap-4
+            - if resource.avatar.attached?
+              = image_tag resource.avatar, class: "h-20 w-20 rounded-full object-cover border-2 border-amber-600"
+            = f.file_field :avatar, class: "block text-sm text-stone-400 file:mr-4 file:py-2 file:px-4 file:rounded-md file:border-0 file:text-sm file:font-semibold file:bg-amber-900 file:text-amber-100 hover:file:bg-amber-800 transition-colors"
+
+      .mt-6.flex.items-center.justify-end.gap-x-6
+        = link_to "Cancel", :back, class: "text-sm font-semibold leading-6 text-stone-300 hover:text-amber-400 transition-colors"
+        = f.submit "Update Profile", class: "rounded-md bg-amber-600 px-3 py-2 text-sm font-semibold text-white shadow-sm hover:bg-amber-500 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-600"
+
+  .mt-6.bg-stone-800.shadow-xl.border.border-stone-700.sm:rounded-lg
+    .px-4.py-5.sm:p-6
+      %h3.text-lg.font-medium.leading-6.text-red-400 Delete Account
+      .mt-2.max-w-xl.text-sm.text-stone-400
+        %p Once you delete your account, you will lose all data associated with it. This action cannot be undone.
+      .mt-5
+        = button_to "Delete Account", registration_path(resource_name), data: { confirm: "Are you sure?", turbo_confirm: "Are you sure?" }, method: :delete, class: "rounded-md bg-red-700 px-3 py-2 text-sm font-semibold text-white shadow-sm hover:bg-red-600 transition-colors"
