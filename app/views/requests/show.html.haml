@@ -1,0 +1,76 @@
+.container.mx-auto.px-4.py-8
+  .grid.grid-cols-1.lg:grid-cols-12.gap-6
+    .lg:col-span-8
+      .mb-6
+        = link_to requests_path, class: "inline-flex items-center text-amber-500 hover:text-amber-400 transition-colors" do
+          %svg.w-5.h-5.mr-2{:fill => "none", :stroke => "currentColor", :viewBox => "0 0 24 24", :xmlns => "http://www.w3.org/2000/svg"}
+            %path{"stroke-linecap" => "round", "stroke-linejoin" => "round", "stroke-width" => "2", :d => "M10 19l-7-7m0 0l7-7m-7 7h18"}
+          Back to Requests
+
+      .bg-stone-800.shadow-xl.border.border-stone-700.rounded-lg.overflow-hidden
+        .p-8
+          .flex.justify-between.items-start.mb-6
+            .flex-1
+              %h1.text-4xl.font-bold.text-stone-100.mb-4
+                = @request.topic
+              .flex.items-center.gap-4.flex-wrap
+                .flex.items-center.gap-2
+                  - if @request.user.avatar.attached?
+                    = image_tag @request.user.avatar, class: "w-12 h-12 rounded-full object-cover"
+                  - else
+                    .w-12.h-12.rounded-full.bg-gradient-to-br.from-amber-600.to-amber-500.flex.items-center.justify-center.text-white.font-bold.text-lg
+                      = @request.user.first_name&.first&.upcase || @request.user.email.first.upcase
+                  .div
+                    .text-stone-200.font-semibold
+                      = @request.user.first_name || @request.user.email
+                    .text-sm.text-stone-400
+                      = @request.user.role&.capitalize
+                .flex.gap-2.flex-wrap
+                  - @request.tags.each do |tag|
+                    %span.inline-flex.items-center.px-4.py-2.rounded-full.text-sm.font-medium.bg-stone-700.text-amber-400
+                      = tag.title
+            - if @request.reward.present?
+              .text-right.bg-gradient-to-br.from-amber-600.to-amber-500.rounded-lg.p-4.shadow-lg
+                .text-3xl.font-bold.text-white
+                  = @request.reward
+                .text-xs.text-amber-100 reward
+
+          - if @request.description.present?
+            .mb-8
+              %h2.text-xl.font-semibold.text-stone-200.mb-3 Description
+              %p.text-stone-300.leading-relaxed.whitespace-pre-wrap
+                = @request.description
+
+          - if @request.photos.attached? && @request.photos.any?
+            .mb-8
+              %h2.text-xl.font-semibold.text-stone-200.mb-4
+                Photos
+                %span.text-stone-400.text-sm.font-normal
+                  (#{@request.photos.count})
+              .grid.grid-cols-1.sm:grid-cols-2.gap-4
+                - @request.photos.each do |photo|
+                  = link_to rails_blob_path(photo, disposition: "attachment"), target: "_blank", class: "group relative aspect-video overflow-hidden rounded-lg border border-stone-700 hover:border-amber-500 transition-all duration-200" do
+                    = image_tag photo, class: "w-full h-full object-cover group-hover:scale-105 transition-transform duration-200"
+                    .absolute.inset-0.bg-black.bg-opacity-0.group-hover:bg-opacity-30.transition-all.duration-200.flex.items-center.justify-center
+                      %svg.w-8.h-8.text-white.opacity-0.group-hover:opacity-100.transition-opacity.duration-200{:fill => "none", :stroke => "currentColor", :viewBox => "0 0 24 24", :xmlns => "http://www.w3.org/2000/svg"}
+                        %path{"stroke-linecap" => "round", "stroke-linejoin" => "round", "stroke-width" => "2", :d => "M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v3m0 0v3m0-3h3m-3 0H7"}
+
+          .flex.items-center.justify-between.pt-6.border-t.border-stone-700
+            .text-sm.text-stone-400
+              Posted
+              = time_ago_in_words(@request.created_at)
+              ago
+            - if user_signed_in? && (@request.user == current_user || current_user.admin?)
+              .flex.gap-3
+                = link_to edit_request_path(@request), class: "inline-flex items-center px-4 py-2 bg-stone-700 text-stone-200 font-medium rounded-lg hover:bg-stone-600 transition-colors" do
+                  %svg.w-4.h-4.mr-2{:fill => "none", :stroke => "currentColor", :viewBox => "0 0 24 24", :xmlns => "http://www.w3.org/2000/svg"}
+                    %path{"stroke-linecap" => "round", "stroke-linejoin" => "round", "stroke-width" => "2", :d => "M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"}
+                  Edit
+                = button_to @request, method: :delete, data: { turbo_confirm: "Are you sure you want to delete this request?" }, class: "inline-flex items-center px-4 py-2 bg-red-900/40 text-red-400 font-medium rounded-lg hover:bg-red-900/60 transition-colors border border-red-800/50" do
+                  %svg.w-4.h-4.mr-2{:fill => "none", :stroke => "currentColor", :viewBox => "0 0 24 24", :xmlns => "http://www.w3.org/2000/svg"}
+                    %path{"stroke-linecap" => "round", "stroke-linejoin" => "round", "stroke-width" => "2", :d => "M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"}
+                  Delete
+
+    - if user_signed_in?
+      .lg:col-span-4.space-y-6
+        = render 'shared/sidebar'

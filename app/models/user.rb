@@ -6,6 +6,9 @@ class User < ApplicationRecord
   # Active Storage for avatar
   has_one_attached :avatar
 
+  # Associations
+  has_many :requests, dependent: :destroy
+
   # Enum for roles
   enum role: { admin: 0, client: 1, worker: 2 }
 

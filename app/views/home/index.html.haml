@@ -1,50 +1,27 @@
 - if user_signed_in?
   .grid.grid-cols-1.lg:grid-cols-12.gap-6.mt-8
-    / Main content area - 8 columns (will contain student requests in the future)
+    / Main content area - 8 columns (student requests)
     .lg:col-span-8
-      .bg-stone-800.shadow-xl.border.border-stone-700.rounded-lg.p-6
-        %h2.text-xl.font-semibold.text-amber-500.mb-4
-          Student Requests
-        .text-center.py-12.text-stone-400
-          %p No requests at the moment
-          %p.text-sm.mt-2 This section will display student requests
+      .flex.justify-between.items-center.mb-6
+        %h2.text-3xl.font-bold.text-stone-100 Recent Requests
+        = link_to "View All", requests_path, class: "text-amber-500 hover:text-amber-400 font-medium transition-colors"
+
+      - if @requests.any?
+        .space-y-3
+          - @requests.each do |request|
+            = render 'requests/request_card', request: request
+
+      - else
+        .bg-stone-800.border.border-stone-700.rounded-lg.p-12.text-center
+          %svg.w-16.h-16.mx-auto.mb-4.text-stone-600{:fill => "none", :stroke => "currentColor", :viewBox => "0 0 24 24", :xmlns => "http://www.w3.org/2000/svg"}
+            %path{"stroke-linecap" => "round", "stroke-linejoin" => "round", "stroke-width" => "2", :d => "M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"}
+          %h3.text-xl.font-semibold.text-stone-300.mb-2 No requests yet
+          %p.text-stone-400.mb-6 Be the first to create a study request!
+          = link_to "Create Request", new_request_path, class: "inline-flex items-center px-6 py-3 bg-gradient-to-r from-amber-600 to-amber-500 text-white font-semibold rounded-lg shadow-lg hover:shadow-xl transition-all duration-200"
 
     / Sidebar - 4 columns (user profile + Spotify)
     .lg:col-span-4.space-y-6
-      / User profile card
-      .bg-stone-800.shadow-xl.border.border-stone-700.rounded-lg.p-6.sticky.top-6
-        .flex.flex-col.items-center.text-center
-          - if current_user.avatar.attached?
-            = image_tag current_user.avatar, class: "h-24 w-24 rounded-full object-cover border-4 border-amber-600 mb-4"
-          - else
-            .h-24.w-24.rounded-full.bg-stone-700.border-4.border-amber-600.mb-4.flex.items-center.justify-center
-              %span.text-3xl.font-bold.text-amber-500
-                = current_user.first_name[0].upcase + current_user.last_name[0].upcase
-
-          %h3.text-lg.font-semibold.text-stone-100.mb-1
-            = "#{current_user.first_name} #{current_user.last_name}"
-
-          %span.inline-flex.rounded-full.px-3.py-1.text-xs.font-semibold.mb-4{class: current_user.admin? ? "bg-purple-900 text-purple-300 border border-purple-700" : (current_user.worker? ? "bg-blue-900 text-blue-300 border border-blue-700" : "bg-emerald-900 text-emerald-300 border border-emerald-700")}
-            = current_user.role.titleize
-
-          / Rating bar
-          .w-full.mb-4.px-2
-            .flex.items-center.justify-between.mb-3
-              %span.text-sm.font-medium.text-stone-400 Rating
-              %span.text-base.font-bold.text-amber-500
-                = current_user.rating ? "#{number_with_precision(current_user.rating, precision: 1)}/10" : "N/A"
-            - rating_percentage = current_user.rating ? (current_user.rating / 10.0 * 100) : 0
-            .relative.w-full.bg-stone-700.rounded-full.h-3.shadow-inner
-              .absolute.top-0.left-0.bg-gradient-to-r.from-amber-600.to-amber-500.h-3.rounded-full.shadow-lg{style: "width: #{rating_percentage}%"}
-
-          .border-t.border-stone-700.pt-4.mt-4.w-full
-            %p.text-xs.text-stone-400.mb-2 Email
-            %p.text-sm.text-stone-200.break-all
-              = current_user.email
-
-      / Spotify embed
-      .bg-stone-800.shadow-xl.border.border-stone-700.rounded-lg.p-4
-        %iframe{src: "https://open.spotify.com/embed/album/46q859znSzYPVwz7OaO7GS?utm_source=generator", width: "100%", height: "352", frameborder: "0", allowfullscreen: "", allow: "autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture", loading: "lazy", class: "rounded-lg"}
+      = render 'shared/sidebar'
 
 - else
   .text-center.py-12
